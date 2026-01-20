@@ -1,0 +1,1 @@
+Any related with user management such as ownership of devices

@@ -1,0 +1,1 @@
+Any related with devices only
