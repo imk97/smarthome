@@ -176,7 +176,7 @@ class TuyaClient
     {
         if (file_exists($this->tokenFile)) {
             $data = json_decode(file_get_contents($this->tokenFile), true);
-            if (filesize($this->tokenFile) === 0) {
+            if (filesize($this->tokenFile) === 0 || time() >= $data['expire_at']) {
                 return null;
             } else if (time() < $data['expire_at']) {
                 return $data['access_token'];
