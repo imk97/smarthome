@@ -156,29 +156,35 @@ class TuyaClient
         // $this->saveToken($res["result"]["access_token"], $res["result"]["expire_time"]);
     }
 
-    private function refreshToken()
+    public function refreshToken()
     {
         // // call /v1.0/token
         // // parse response
         // // save token
         // // return token
         // echo "aiyoyo";
-        $location = "/smarthome/tuya/get-token.php";
-        header("Location: $location");
+        // $location = "smarthome/tuya/get-token.php";
+        // // header("Location: $location");
+        // echo "php " . $location;
+        // require "php " . $location;
+
+        $output = shell_exec("php tuya/get-token.php");
+        return $output;
     }
 
     public function getAccessToken()
     {
         if (file_exists($this->tokenFile)) {
             $data = json_decode(file_get_contents($this->tokenFile), true);
-            if (time() < $data['expire_at']) {
+            if (filesize($this->tokenFile) === 0) {
+                return null;
+            } else if (time() < $data['expire_at']) {
                 return $data['access_token'];
             }
-            
         }
 
         // echo "token invalid lah";
         //Renew token
-        return $this->refreshToken();
+        // return $this->refreshToken();
     }
 }
